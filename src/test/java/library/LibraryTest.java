@@ -4,8 +4,9 @@
 	import static org.junit.jupiter.api.Assertions.*;
 
 	import java.time.LocalDate;
+import java.util.List;
 
-	import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeEach;
 	import org.junit.jupiter.api.Test;
 
 	class LibraryTest {
@@ -112,6 +113,25 @@
 	            library.lend("M-01", "C-006", DAY);
 	        });
 	    }
+
+@Test
+void searchByTitleFindsBook() {
+    List<Book> result =
+            library.searchByTitle("Software");
+
+    assertEquals(1, result.size());
+    assertEquals("Software Engineering",
+            result.get(0).getTitle());
+}
+
+@Test
+void searchByTitleIgnoresCase() {
+    List<Book> result =
+            library.searchByTitle("SOFTWARE");
+
+    assertEquals(1, result.size());
+}
+
 	}
 
 

@@ -5,7 +5,8 @@
 	import java.util.ArrayList;
 	import java.util.HashMap;
 	import java.util.Map;
-
+	import java.util.ArrayList;
+	import java.util.List;
 	public class Library {
 
 	    private Map<String, Book> books;
@@ -128,6 +129,20 @@
 
 	        throw new IllegalStateException("No active loan found");
 	    }
+
+public List<Book> searchByTitle(String keyword) {
+    List<Book> result = new ArrayList<>();
+
+    for (Book book : books.values()) {
+        if (book.getTitle().toLowerCase()
+                .contains(keyword.toLowerCase())) {
+            result.add(book);
+        }
+    }
+
+    return result;
+}
+
 	}
 
 
